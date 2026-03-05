@@ -1,0 +1,352 @@
+<html>
+    <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    <style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        margin: 0;
+        padding: 20px;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center; /* 使按钮容器居中 */
+        overflow-x: hidden; /* 隐藏水平滚动条 */
+    }
+    .container {
+        background-color: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        padding: 30px;
+        max-width: 2000px;
+      
+    } 
+    .category-buttons {
+        display: flex;
+        justify-content: center; /* 使按钮容器居中 */
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 30px;
+    }
+    .show-buttons {
+        display: flex;
+        justify-content: flex-end; /* 使按钮容器右靠 */
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 30px;
+    }
+    h1 {
+        color: #333;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    .chart-container {
+        display: flex;
+        justify-content: center; /* 使按钮容器居中 */
+        flex-wrap: wrap;
+        gap: 10px;
+        position: relative;
+        height: 400px;
+        width: 100%;
+        margin-bottom: 30px;
+    }
+    .btn:hover {
+        transform: translateY(-5px);
+    }
+    table {
+            table-layout: fixed; 
+            width: 100%;
+    }
+
+    th, td {
+        width: 25%;
+        word-wrap: break-word; 
+        text-align: center;
+    }
+    @media (max-width: 768px) {
+        .container {
+            padding: 15px;
+        }
+        .chart-container {
+            height: 300px;
+        }
+    }
+    </style>
+    </head><body>
+    <div class="container">
+        <!-- <h1>Interactive Data Visualization Dashboard</h1> -->
+        <div class="category-buttons">
+            <button id="學生住宿類" class="btn btn-outline-dark" onclick="classcification(this)">學生住宿類</button>
+            <button id="總務類" class="btn btn-outline-dark" onclick="classcification(this)">總務類</button>
+            <button id="生活輔導類" class="btn btn-outline-dark" onclick="classcification(this)">生活輔導類</button>
+            <button id="教務類" class="btn btn-outline-dark" onclick="classcification(this)">教務類</button>
+            <button id="衛生保健類" class="btn btn-outline-dark" onclick="classcification(this)">衛生保健類</button>
+            <button id="資訊類" class="btn btn-outline-dark" onclick="classcification(this)">資訊類</button>
+        </div>
+        <div class="chart-container">
+            <canvas id="dataChart"></canvas>
+        </div>
+        <div class="show-buttons">
+            <input type="button" class="btn btn-outline-dark" value="顯示全部分類" onclick="showAll()">
+        </div>
+        <table class="table table-hover table-bordered" id="table">
+            <tr class="table-success">
+              <th scope="col" style='font-size: 20px;width:12%'>時間 <input type="button" class="btn btn-outline-dark" id="thismonth" value="當月" onclick="Thismonth()"/></th>
+              <th scope="col" style='font-size: 20px;width:35%'>問題</th>
+              <th scope="col" style='font-size: 20px;width:8%'>類別</th>
+              <th scope="col" style='font-size: 20px;width:10%'>補充資訊</th>
+            </tr>
+            {% for index in range(emergency) %} <!-- 設定index值表示跑第幾筆資料 -->
+            <tr class="table-light" id="showquestion" >
+                <td style="font-size: 20px;color: rgb(255, 0, 0);">{{timearr[index]}}</td>
+                <td style="font-size: 20px;">{{msgarr[index]}}</td>
+                <td style="font-size: 20px;">{{classarr[index]}}</td>
+                <td style="font-size: 20px;">{{msgIDarr[index]}}</td>
+            </tr>
+            {% endfor %}
+            <tr class="table-light" id="showquestion" >
+            {% for index in range(emergency,(classarr|length)) %} <!-- 設定index值表示跑第幾筆資料 -->
+                <td style="font-size: 20px;">{{timearr[index]}}</td>
+                <td style="font-size: 20px;">{{msgarr[index]}}</td>
+                <td style="font-size: 20px;">{{classarr[index]}}</td>
+                <td style="font-size: 20px;">{{msgIDarr[index]}}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+<script>
+   
+    var allclass=[];
+    var allquestion=[];
+    var alltimearr=[];
+    var allpic=[];
+    var table=document.getElementById('table');
+
+  
+  
+    for(let i=1;i<="{{(classarr|length)}}";i++){           //存問題是讀table的值存的
+      alltimearr.push(table.rows[i].cells[0].innerHTML);
+      allquestion.push(table.rows[i].cells[1].innerHTML);
+      allclass.push(table.rows[i].cells[2].innerHTML);
+      allpic.push(table.rows[i].cells[3].innerHTML);
+    }
+
+    
+    for (var i = 1; i < table.rows.length; i++) {
+      console.log(allpic[i-1])
+        if (allpic[i-1] !== "") {          
+          table.rows[i].cells[3].innerHTML = '<img src="/static/picture/' + allpic[i-1] + '.jpg" style="width= "100px"; height= "100px"; object-fit= "fit";">';
+
+        }
+    }
+
+    function dele(){
+      for(let i=0;i<allclass.length;i++){
+        var n = table.rows.length;
+        if(n>1){
+          table.deleteRow(-1);
+        }
+      }
+    }
+
+    function classcification(element){
+      var thisbuttonclass = element.innerHTML;
+      // var showquestion = document.getElementById("showquestion");
+      var thistimearr=[];
+      var thisquestionarray=[];
+      var thisclassarray=[];
+      var thispic=[];
+      var urgent = 0;
+      
+      for(let i=0;i<allclass.length;i++){
+        if(allclass[i] == thisbuttonclass){
+            if(i<"{{emergency}}"){
+              urgent++;          
+            }
+            thistimearr.push(alltimearr[i]);
+            thisclassarray.push(allclass[i]);
+            thisquestionarray.push(allquestion[i]);
+            thispic.push(allpic[i]);      
+        }
+      }
+
+      dele();
+
+      for(let i=thisclassarray.length-1;i>=0;i--){
+        if(i<urgent){         //急迫時
+          var row=table.insertRow(1);
+          row.insertCell(0).innerHTML='<span style="font-size: 20px;color: rgb(255, 0, 0);">' + thistimearr[i] + '</span>';
+          row.insertCell(1).innerHTML='<span style="font-size: 20px;">' + thisquestionarray[i] + '</span>';
+          row.insertCell(2).innerHTML='<span style="font-size: 20px;">' + thisclassarray[i] + '</span>';
+          if (thispic[i] !== "") {
+              row.insertCell(3).innerHTML = '<img src="./static/picture/' + thispic[i] + '.jpg" width="100px" >';
+            }
+        }else{
+          var row=table.insertRow(1);
+          row.insertCell(0).innerHTML='<span style="font-size: 20px;">' + thistimearr[i] + '</span>';
+          row.insertCell(1).innerHTML='<span style="font-size: 20px;">' + thisquestionarray[i] + '</span>';
+          row.insertCell(2).innerHTML='<span style="font-size: 20px;">' + thisclassarray[i] + '</span>';
+          if (thispic[i] !== "") {
+              row.insertCell(3).innerHTML = '<img src="./static/picture/' + thispic[i] + '.jpg" width="100px" >';
+            }
+        }
+      }
+        
+    }
+
+    function Thismonth(){
+      const date = new Date();
+      const currentMonth = date.getMonth() + 1; // 獲取當前月份，並加1
+      console.log(currentMonth); // 輸出當前月份
+      // var showquestion = document.getElementById("showquestion");
+      var thistimearr=[];
+      var thisquestionarray=[];
+      var thisclassarray=[];
+      var thispic=[];
+      var urgent = 0;
+      
+      for(let i=0;i<allclass.length;i++){
+        if(parseInt(alltimearr[i].substr(3,2)) == currentMonth){
+            if(i<"{{emergency}}"){
+              urgent++;          
+            }
+            thistimearr.push(alltimearr[i]);
+            thisclassarray.push(allclass[i]);
+            thisquestionarray.push(allquestion[i]);
+            thispic.push(allpic[i]);      
+        }
+      }
+
+      dele();
+
+      for(let i=thisclassarray.length-1;i>=0;i--){
+        if(i<urgent){         //急迫時
+          var row=table.insertRow(1);
+          row.insertCell(0).innerHTML='<span style="font-size: 20px;color: rgb(255, 0, 0);">' + thistimearr[i] + '</span>';
+          row.insertCell(1).innerHTML='<span style="font-size: 20px;">' + thisquestionarray[i] + '</span>';
+          row.insertCell(2).innerHTML='<span style="font-size: 20px;">' + thisclassarray[i] + '</span>';
+          if (thispic[i] !== "") {
+              row.insertCell(3).innerHTML = '<img src="./static/picture/' + thispic[i] + '.jpg" width="100px" >';
+            }
+        }else{
+          var row=table.insertRow(1);
+          row.insertCell(0).innerHTML='<span style="font-size: 20px;">' + thistimearr[i] + '</span>';
+          row.insertCell(1).innerHTML='<span style="font-size: 20px;">' + thisquestionarray[i] + '</span>';
+          row.insertCell(2).innerHTML='<span style="font-size: 20px;">' + thisclassarray[i] + '</span>';
+          if (thispic[i] !== "") {
+              row.insertCell(3).innerHTML = '<img src="./static/picture/' + thispic[i] + '.jpg" width="100px" >';
+            }
+        }
+      }
+        
+    }
+
+    function showAll(){
+      dele();
+      var n = table.rows.length;
+      console.log(n);
+        if(n===1){
+          for(let i=allclass.length-1;i>=0;i--){
+            if(i<"{{emergency}}"){
+              var row=table.insertRow(1);
+              row.insertCell(0).innerHTML='<span style="font-size: 20px;color: rgb(255, 0, 0);">' + alltimearr[i] + '</span>';
+              row.insertCell(1).innerHTML='<span style="font-size: 20px;">' + allquestion[i] + '</span>';
+              row.insertCell(2).innerHTML='<span style="font-size: 20px;">' + allclass[i] + '</span>';
+              if (allpic[i] !== "") {
+                row.insertCell(3).innerHTML = '<img src="./static/picture/' + allpic[i] + '.jpg" width="100px" >';
+              }
+            }else{
+              var row=table.insertRow(1);
+              row.insertCell(0).innerHTML='<span style="font-size: 20px;">' + alltimearr[i] + '</span>';
+              row.insertCell(1).innerHTML='<span style="font-size: 20px;">' + allquestion[i] + '</span>';
+              row.insertCell(2).innerHTML='<span style="font-size: 20px;">' + allclass[i] + '</span>';
+              if (allpic[i] !== "") {
+                row.insertCell(3).innerHTML = '<img src="./static/picture/' + allpic[i] + '.jpg" width="100px" >';
+              }
+            }
+           
+          }
+        }
+    }
+
+ 
+    var part = ["學生住宿類","總務類","生活輔導類","教務類","衛生保健類","資訊類"];
+    var num = [0,0,0,0,0,0];
+    for(var i=0;i<"{{classarr|length}}";i++){
+          if(allclass[i] == "學生住宿類"){
+            num[0] = num[0]+1;
+          }else if(allclass[i] == "總務類"){
+            num[1] = num[1]+1;
+          }else if(allclass[i] == "生活輔導類"){
+            num[2] = num[2]+1;
+          }else if(allclass[i] == "教務類"){
+            num[3] = num[3]+1;
+          }else if(allclass[i] == "衛生保健類"){
+            num[4] = num[4]+1;
+          }else if(allclass[i] == "資訊類"){
+            num[5] = num[5]+1;
+          }
+    }
+    const data = {
+        labels: part,
+        datasets: [{
+            label: '各處室問題數量統計圖',
+            data: num,
+            backgroundColor: [
+            "rgba(255, 99, 132, 0.2)", // 第一個 bar 顏色
+            "rgba(54, 162, 235, 0.2)", // 第二個 bar 顏色
+            "rgba(255, 206, 86, 0.2)", // 第三個 bar 顏色
+            "rgba(75, 192, 192, 0.2)", // 第四個 bar 顏色
+            "rgba(153, 102, 255, 0.2)", // 第五個 bar 顏色
+            "rgba(255, 159, 64, 0.2)" // 第六個 bar 顏色
+            ],
+            borderColor: [
+            "rgba(255,99,132,1)", // 第一個 bar 外框線顏色
+            "rgba(54, 162, 235, 1)", // 第二個 bar 外框線顏色
+            "rgba(255, 206, 86, 1)", // 第三個 bar 外框線顏色
+            "rgba(75, 192, 192, 1)", // 第四個 bar 外框線顏色
+            "rgba(153, 102, 255, 1)", // 第五個 bar 外框線顏色
+            "rgba(255, 159, 64, 1)" // 第六個 bar 外框線顏色
+            ],
+            borderWidth: 1
+        }]
+    };
+
+    const config = {
+        type: 'bar',
+        data: data,
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'top',
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        },
+    };
+
+    const ctx = document.getElementById('dataChart').getContext('2d');
+    const myChart = new Chart(ctx, config);
+    
+    // var msgIDarr = JSON.parse('{{ msgIDarr | tojson | safe }}');
+    // // console.log(msgIDarr);
+    // for (var i = 1; i < table.rows.length; i++) {
+    //     if (msgIDarr[i-1] !== "") {
+    //         table.rows[i].cells[3].innerHTML = '<img src="/static/picture/' + msgIDarr[i-1] + '.jpg" width="50px >';
+    //     }
+    //     // console.log(msgIDarr[i-1])
+    // }
+
+</script>
+</body>
+</html>

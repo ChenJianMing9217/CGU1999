@@ -1,0 +1,407 @@
+{
+  "type": "carousel",
+  "contents": [
+    {
+      "type": "bubble",
+      "hero": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          {
+            "type": "image",
+            "url": "https://i.imgur.com/wKgPcOj.png",
+            "size": "full",
+            "aspectRatio": "23:9",
+            "aspectMode": "cover",
+            "offsetBottom": "md",
+            "offsetTop": "none"
+          }
+        ],
+        "borderWidth": "bold",
+        "borderColor": "#F8C471",
+        "cornerRadius": "none",
+        "height": "100px"
+      },
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "spacing": "md",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "spacing": "none",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [
+                  {
+                    "type": "image",
+                    "url": "https://i.imgur.com/DrXwcZ4.png",
+                    "size": "xl",
+                    "aspectMode": "cover",
+                    "aspectRatio": "15:11"
+                  }
+                ],
+                "borderWidth": "bold",
+                "backgroundColor": "#F2F3F4",
+                "cornerRadius": "none",
+                "margin": "none",
+                "borderColor": "#2C3E50",
+                "action": {
+                  "type": "message",
+                  "label": "action",
+                  "text": "網路"
+                },
+                "offsetTop": "none",
+                "justifyContent": "center",
+                "alignItems": "center"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [
+                  {
+                    "type": "image",
+                    "url": "https://i.imgur.com/PdrVe7p.png",
+                    "size": "xl",
+                    "aspectMode": "cover",
+                    "aspectRatio": "15:11"
+                  }
+                ],
+                "borderWidth": "bold",
+                "backgroundColor": "#F2F3F4",
+                "cornerRadius": "md",
+                "justifyContent": "center",
+                "alignItems": "center",
+                "margin": "none",
+                "borderColor": "#2C3E50",
+                "action": {
+                  "type": "message",
+                  "label": "action",
+                  "text": "交通"
+                }
+              }
+            ],
+            "position": "relative",
+            "margin": "none",
+            "offsetTop": "none",
+            "offsetBottom": "none",
+            "paddingAll": "none",
+            "borderWidth": "none",
+            "borderColor": "#2C3E50",
+            "height": "110px"
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "spacing": "none",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [
+                  {
+                    "type": "image",
+                    "url": "https://i.imgur.com/Gp05Gc6.png",
+                    "size": "xl",
+                    "aspectMode": "cover",
+                    "aspectRatio": "15:11"
+                  }
+                ],
+                "borderWidth": "bold",
+                "backgroundColor": "#F2F3F4",
+                "cornerRadius": "md",
+                "justifyContent": "center",
+                "alignItems": "center",
+                "margin": "none",
+                "borderColor": "#2C3E50",
+                "action": {
+                  "type": "message",
+                  "label": "action",
+                  "text": "餐廳"
+                }
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [
+                  {
+                    "type": "image",
+                    "url": "https://i.imgur.com/e0BI0Nv.png",
+                    "size": "xl",
+                    "aspectMode": "cover",
+                    "aspectRatio": "15:11"
+                  }
+                ],
+                "borderWidth": "bold",
+                "backgroundColor": "#F2F3F4",
+                "cornerRadius": "md",
+                "justifyContent": "center",
+                "alignItems": "center",
+                "margin": "none",
+                "borderColor": "#2C3E50",
+                "action": {
+                  "type": "message",
+                  "label": "action",
+                  "text": "公共財"
+                }
+              }
+            ],
+            "position": "relative",
+            "margin": "none",
+            "offsetTop": "none",
+            "offsetBottom": "none",
+            "paddingAll": "none",
+            "borderWidth": "none",
+            "height": "110px"
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "spacing": "none",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [
+                  {
+                    "type": "image",
+                    "url": "https://i.imgur.com/YflO1OG.png",
+                    "size": "xl",
+                    "aspectMode": "cover",
+                    "aspectRatio": "15:11"
+                  }
+                ],
+                "borderWidth": "bold",
+                "backgroundColor": "#F2F3F4",
+                "cornerRadius": "md",
+                "justifyContent": "center",
+                "alignItems": "center",
+                "margin": "none",
+                "borderColor": "#2C3E50",
+                "action": {
+                  "type": "message",
+                  "label": "action",
+                  "text": "兵役"
+                }
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [
+                  {
+                    "type": "image",
+                    "size": "xl",
+                    "aspectRatio": "15:11",
+                    "aspectMode": "cover",
+                    "url": "https://i.imgur.com/qwXJ1Dp.png"
+                  }
+                ],
+                "borderWidth": "bold",
+                "backgroundColor": "#F2F3F4",
+                "cornerRadius": "md",
+                "justifyContent": "center",
+                "alignItems": "center",
+                "margin": "none",
+                "borderColor": "#2C3E50",
+                "action": {
+                  "type": "message",
+                  "label": "action",
+                  "text": "請假"
+                }
+              }
+            ],
+            "position": "relative",
+            "margin": "none",
+            "offsetTop": "none",
+            "offsetBottom": "none",
+            "paddingAll": "none",
+            "height": "100px"
+          }
+        ],
+        "margin": "none",
+        "paddingAll": "none",
+        "borderWidth": "none",
+        "borderColor": "#2C3E50"
+      }
+    },
+    {
+      "type": "bubble",
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "spacing": "md",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "spacing": "none",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [
+                  {
+                    "type": "image",
+                    "url": "https://i.imgur.com/3gboHf9.png",
+                    "size": "xxl",
+                    "aspectRatio": "15:11",
+                    "aspectMode": "cover"
+                  }
+                ],
+                "borderWidth": "bold",
+                "backgroundColor": "#F2F3F4",
+                "cornerRadius": "md",
+                "justifyContent": "center",
+                "alignItems": "center",
+                "margin": "none",
+                "borderColor": "#2C3E50",
+                "action": {
+                  "type": "message",
+                  "label": "action",
+                  "text": "宿舍"
+                }
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [
+                  {
+                    "type": "image",
+                    "url": "https://i.imgur.com/xQ9xhyw.png",
+                    "size": "xxl",
+                    "aspectRatio": "15:11",
+                    "aspectMode": "cover"
+                  }
+                ],
+                "borderWidth": "bold",
+                "backgroundColor": "#F2F3F4",
+                "cornerRadius": "md",
+                "justifyContent": "center",
+                "alignItems": "center",
+                "margin": "none",
+                "borderColor": "#2C3E50",
+                "action": {
+                  "type": "message",
+                  "label": "action",
+                  "text": "環境衛生"
+                }
+              }
+            ],
+            "position": "relative",
+            "margin": "none",
+            "offsetTop": "none",
+            "offsetBottom": "none",
+            "paddingAll": "none"
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "spacing": "none",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [
+                  {
+                    "type": "image",
+                    "url": "https://i.imgur.com/AEuzdaZ.png",
+                    "size": "xxl",
+                    "aspectRatio": "15:11",
+                    "aspectMode": "cover"
+                  }
+                ],
+                "borderWidth": "bold",
+                "backgroundColor": "#F2F3F4",
+                "cornerRadius": "md",
+                "justifyContent": "center",
+                "alignItems": "center",
+                "margin": "none",
+                "borderColor": "#2C3E50",
+                "action": {
+                  "type": "message",
+                  "label": "action",
+                  "text": "課務"
+                }
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [
+                  {
+                    "type": "image",
+                    "url": "https://i.imgur.com/nhHmy5B.png",
+                    "size": "xxl",
+                    "aspectMode": "cover",
+                    "aspectRatio": "15:11"
+                  }
+                ],
+                "borderWidth": "bold",
+                "backgroundColor": "#F2F3F4",
+                "cornerRadius": "md",
+                "justifyContent": "center",
+                "alignItems": "center",
+                "margin": "none",
+                "borderColor": "#2C3E50",
+                "action": {
+                  "type": "message",
+                  "label": "action",
+                  "text": "學校信箱"
+                }
+              }
+            ],
+            "position": "relative",
+            "margin": "none",
+            "offsetTop": "none",
+            "offsetBottom": "none",
+            "paddingAll": "none"
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "spacing": "none",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [
+                  {
+                    "type": "image",
+                    "url": "https://i.imgur.com/IcfrueZ.png",
+                    "size": "full",
+                    "aspectRatio": "327:237",
+                    "aspectMode": "cover"
+                  }
+                ],
+                "borderWidth": "bold",
+                "backgroundColor": "#F2F3F4",
+                "cornerRadius": "md",
+                "justifyContent": "center",
+                "alignItems": "center",
+                "margin": "none",
+                "borderColor": "#2C3E50",
+                "action": {
+                  "type": "message",
+                  "label": "action",
+                  "text": "不確定"
+                },
+                "height": "195px"
+              }
+            ],
+            "position": "relative",
+            "margin": "none",
+            "offsetTop": "none",
+            "offsetBottom": "none",
+            "paddingAll": "none"
+          }
+        ],
+        "margin": "none",
+        "paddingAll": "none",
+        "borderWidth": "none",
+        "borderColor": "#2C3E50"
+      }
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+    "type": "bubble",
+    "body": {
+      "type": "box",
+      "layout": "vertical",
+      "contents": [
+        {
+          "type": "box",
+          "layout": "horizontal",
+          "contents": [
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "text",
+                  "contents": [
+                    {
+                      "type": "span",
+                      "text": "圖片翻譯是否正確?",
+                      "weight": "bold",
+                      "color": "#000000",
+                      "size": "20px"
+                    }
+                  ],
+                  "size": "sm",
+                  "wrap": true
+                }
+              ]
+            }
+          ],
+          "spacing": "xl",
+          "paddingAll": "20px"
+        },
+        {
+          "type": "box",
+          "layout": "horizontal",
+          "contents": [
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "image",
+                  "url": "https://cdn-icons-png.flaticon.com/128/7461/7461302.png",
+                  "size": "xl",
+                  "aspectMode": "fit",
+                  "aspectRatio": "191:243",
+                  "gravity": "center",
+                  "flex": 1,
+                  "action": {
+                    "type": "message",
+                    "label": "正確",
+                    "text": "正確"
+                  }
+                }
+              ],
+              "borderColor": "#000000",
+              "cornerRadius": "50px",
+              "alignItems": "center",
+              "justifyContent": "center",
+              "offsetStart": "3px",
+              "offsetBottom": "xs",
+              "offsetTop": "xs",
+              "paddingTop": "none",
+              "margin": "5px"
+            },
+            {
+              "type": "box",
+              "layout": "vertical",
+              "contents": [
+                {
+                  "type": "image",
+                  "url": "https://cdn-icons-png.flaticon.com/128/7461/7461313.png",
+                  "size": "xl",
+                  "aspectMode": "fit",
+                  "aspectRatio": "191:243",
+                  "gravity": "center",
+                  "flex": 1,
+                  "action": {
+                    "type": "message",
+                    "label": "錯誤",
+                    "text": "錯誤"
+                  }
+                }
+              ],
+              "borderColor": "#000000",
+              "cornerRadius": "50px",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "offsetEnd": "3px",
+              "margin": "5px",
+              "offsetTop": "xs",
+              "offsetBottom": "xs"
+            }
+          ]
+        }
+      ],
+      "paddingAll": "0px"
+    }
+  }

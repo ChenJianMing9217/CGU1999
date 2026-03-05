@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="UTF-8">
+        <title>GPT分類結果確認</title>
+        <style>
+            table, td {
+                border: 1px solid;
+                font-family: 微軟正黑體;
+            }
+            table {
+                padding-bottom: 1px;
+                padding-top: 1px;
+                width: 100%;
+            }
+            h1 {
+                background-color: black;
+                text-align: center;
+                color: aliceblue;
+                border: black ;
+                border-radius: 10px;
+            }
+            td {
+                text-align: center;
+            }
+            #title {
+                background-color: black;
+                text-align: center;
+                color: aliceblue;
+                border: black ;
+
+                font-size: 50px;
+                font-family: 微軟正黑體;
+                font-weight: bold;
+            }
+            #th {
+                border-radius: 5px 0 0 0;
+                background-color: #d9d1ee;
+            }
+            input {
+                padding:5px 15px;
+                background: #ede1ee;
+                border: 1px solid;
+                cursor:pointer;
+                -webkit-border-radius: 5px;
+                border-radius: 5px;
+            }
+            #note {
+                padding: 5px;
+                font-weight: bolder;
+                color: red;
+                text-align: center;
+                font-size: larger;
+            }
+
+            #correct_rate, #correct_title{
+                padding: 5px;
+                font-weight: bolder;
+                color: red;
+                text-align: center;
+                font-size: larger;
+            }
+
+            #send {
+                text-align: center;
+            }
+
+            #if_no_data {
+                padding: 5px;
+                font-weight: bolder;
+                color: red;
+                text-align: center;
+                font-size: 50px;
+            }
+            #msg {
+                width: 800px;
+            }
+        </style>
+        <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+        <script src="https://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+</head>
+
+<body id="body">
+        <div>
+            <p id="title">AI分類結果確認</p>
+        </div>
+        <div id="div_for_title">
+            <p id="note">註: 以下為目前程式有的類別，學生住宿類、總務類、生活輔導類、教務類、衛生保健類、資訊類</p>
+            <p id="correct_title">分類準確率將於確認後進行計算，請選取下方表格內(正確)/(錯誤)</p>
+            <p id="correct_title">選擇'錯誤'時，請接續選擇其正確之類別</p>
+            <!--<p id="correct_rate">目前準確率: 尚未確認</p>-->
+        </div>
+        <div>
+            <p id="if_no_data"></p>
+            <table id="table" class="table table-striped">
+                <tr id="th">
+                    <td>
+                        <p>時間</p>
+                    </td>
+                    <td id="msg">
+                        <p>訊息</p>
+                    </td>
+                    <td>
+                        <p>分類結果</p>
+                    </td>
+                    <td>
+                        <p>正確</p>
+                    </td>
+                    <td>
+                        <p>錯誤</p>
+                    </td>
+                    <td>
+                        <p>若錯誤請選擇正確之類別</p>
+                    </td>
+                    <td>
+                        <p>刪除此項目</p>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div id="send">
+            <br>
+            <input id="" class="btn btn-danger btn-lg" type="button" value="送出" onclick="send()">
+            <br>
+        </div>
+</body>
+<script>
+    var origin_classarr = ({{ classarr | tojson | safe }}); //原版類別列表
+    var timearr = ({{ timearr | tojson | safe }}); //時間列表
+    var msgarr = ({{ msgarr | tojson | safe }}); //訊息列表
+    var send_classarr = ({{ classarr | tojson | safe }}); //最終送出的類別列表
+    var msgIDarr = ({{ msgIDarr | tojson | safe }}); //訊息ID列表
+    console.log(msgIDarr)
+
+    var table = document.getElementById('table');
+    var correct_sample = 0;
+    var rate = 0;
+    var row, cell0, cell1, cell2, cell3, cell4, cell5, cell6;
+    var len = timearr.length
+    if (len !== 0) {
+        var delete_arr = new Array(len).fill('0');
+        //初始化表格
+        for (var i = 0; i < len; i++) {
+            row = table.insertRow(i + 1);
+            cell0 = row.insertCell(0);
+            cell1 = row.insertCell(1);
+            cell2 = row.insertCell(2);
+            cell3 = row.insertCell(3);
+            cell4 = row.insertCell(4);
+            cell5 = row.insertCell(5);
+            cell6 = row.insertCell(6);
+            cell0.innerHTML = timearr[i];
+            cell1.innerHTML = msgarr[i];
+            cell2.innerHTML = origin_classarr[i];
+            cell3.innerHTML = '<input type="radio"' + 'name="check' + i + '"' + 'onclick=' + '"correct_rate(' + i + ')"' + 'value=' + '1' + '>';
+            cell4.innerHTML = '<input type="radio"' + 'name="check' + i + '"' + 'onclick=' + '"correct_rate(' + i + ')"' + 'value=' + '0' + '>';
+            cell5.innerHTML = '<select class="form-select" id="select' + i + '" disabled>' + '<option value="0">請選擇此問題之類別</option>' + '</select>'
+            cell6.innerHTML = `<input type="radio" onclick="delete_row(${i})">`;
+        }
+
+        //更改分類
+        function changeclass(index) {
+            var id = 'select' + (index);
+            var val = document.getElementById(id).value;
+            mapping_arr = [["1", '學生住宿類'], ["2", '總務類'], ["3", '生活輔導類'], ["4", '教務類'], ["5", '衛生保健類'], ["6", '資訊類']];
+            for (var i = 0; i < mapping_arr.length; i++) {
+                if (val == mapping_arr[i][0]) {
+                    send_classarr[index] = mapping_arr[i][1];
+                    break;
+                }
+            }
+            console.log(send_classarr);
+        }
+
+        //計算正確率
+        function correct_rate(index) {
+            var name = 'check' + (index);
+            var row = document.getElementsByName(name);
+            correct_sample = 0;
+            //若選擇正確禁用選類別之列表
+            if (row[0].checked === true) {
+                table.rows[index + 1].cells[5].innerHTML = '<select class="form-select" id="select' + index + '" disabled>' + '<option value="0">請選擇此問題之類別</option>' + '</select>';
+                send_classarr[index] = origin_classarr[index];
+                console.log(send_classarr)
+            }
+            //若選擇錯誤啟用選類別之列表
+            if (row[0].checked === false) {
+                table.rows[index + 1].cells[5].innerHTML = '<select class="form-select" id="select' + index + '"' + 'onchange="changeclass(' + index + ')">'
+                    + '<option value="0">請選擇此問題之類別</option>'
+                    + '<option value="1">學生住宿類</option>'
+                    + '<option value="2">總務類</option>'
+                    + '<option value="3">生活輔導類</option>'
+                    + '<option value="4">教務類</option>'
+                    + '<option value="5">衛生保健類</option>'
+                    + '<option value="6">資訊類</option>'
+                    + '</select>'
+            }
+            //計算正確率
+            /*
+            for (var i = 0; i < len; i++) {
+                var name = 'check' + i;
+                var row = document.getElementsByName(name);
+                if (row[0].checked === true) correct_sample += 1;
+            }
+            rate = correct_sample / msgarr.length;
+            rate = rate.toFixed(2);
+            rate *= 100;
+            */
+            //document.getElementById('correct_rate').innerHTML = '目前準確率: ' + rate + '%';
+        }
+
+        function delete_row(index) {
+            console.log(index)
+            delete_arr[index] = '1';
+        }
+
+        //送出
+        function send() {
+            var check_num = 0;
+            var confirm_type = 1;
+            var error_row_type = 0;
+            for (var i = 0; i < len; i++) {
+                var name = 'check' + i;
+                var row = document.getElementsByName(name);
+                if (row[0].checked === true) check_num += 1;
+                if (row[1].checked === true) check_num += 1;
+            }
+
+            if (check_num !== len) {
+                swal("未將所有分類結果確認!", "", "error", {button: "好的"});
+                return
+            }
+
+            for (var i = 0; i < len; i++) {
+                var name = 'check' + i;
+                var row = document.getElementsByName(name);
+                if (row[1].checked === true) {
+                    var id = 'select' + i;
+                    if (document.getElementById(id).value === '0') {
+                        confirm_type = 0;
+                        error_row_type = i + 1; //確認哪一列未選擇
+                        swal("第" + error_row_type + "項問題未選擇正確之分類!", "", "error", {button: "好的"});
+                        return;
+                    }
+                }
+            }
+
+            let send_data = {
+                key1: timearr,
+                key2: msgarr,
+                key3: send_classarr,
+                key4: delete_arr,
+                key5: msgIDarr
+            };
+
+            console.log(send_data)
+
+            document.getElementById("body").innerHTML = '<div class="d-flex align-items-center" style="position: absolute; top: 40%; left: 40%;">'
+                                                        + '<strong style="font-size: 50px">Loading</strong>'
+                                                        + '<div class="spinner-grow text-light" style="width: 2rem; height: 2rem;" role="status"></div>'
+                                                        + '<div class="spinner-grow" style="width: 2rem; height: 2rem;" role="status"></div>'
+                                                        + '<div class="spinner-grow text-light" style="width: 2rem; height: 2rem;" role="status"></div>'
+                                                        + '<div class="spinner-grow" style="width: 2rem; height: 2rem;" role="status"></div>'
+                                                        + '<div class="spinner-grow text-light" style="width: 2rem; height: 2rem;" role="status"></div>'
+                                                        + '<div class="spinner-grow" style="width: 2rem; height: 2rem;" role="status"></div>'
+                                                        + '</div>'
+
+            fetch('/ToMySQL', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(send_data),
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Data received from Python:', data);
+                document.getElementById("body").innerHTML = ""
+                swal("已將確認結果送出!", "", "success", {button: "好的"}).then(function () {window.location.href = "/classification"});
+            })
+            .catch(error => {
+                console.error('Error sending data to Python:', error);
+            })
+            
+
+        }
+    }
+    else {
+        table.innerHTML = '';
+        document.getElementById("div_for_title").innerHTML = ""
+        document.getElementById("send").innerHTML = ""
+        document.getElementById("if_no_data").innerHTML = "目前沒有訊息!"
+    }
+
+</script>
+</html>
